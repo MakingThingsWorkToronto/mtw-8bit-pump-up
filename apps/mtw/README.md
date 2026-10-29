@@ -7,14 +7,16 @@ One local app over the wiki libraries: terminals, review queues, storage plans, 
 From the repo root:
 
 ```
-npm run all             # website preview (8787) + Studio (8788) (Ctrl+C stops both)
-npm run studio          # Studio only, dev mode with hot reload
+npm --prefix site ci
+npm --prefix apps/mtw ci
+npm run dev             # player (8800) + Studio (8801); Ctrl+C stops owned services
+npm run all             # same paired launcher
+npm run studio          # same paired launcher
 npm run studio:build    # build + type-check the web bundle
 npm run studio:start    # serve the built bundle
 ```
 
-Open **http://127.0.0.1:8788/** (the next free port if 8788 is busy; the command prints the URL).
-The first run installs `apps/mtw` dependencies by itself. The server only answers on loopback.
+Open **http://127.0.0.1:8801/**. The VS Code Run and Debug play button uses the same paired launcher. It reuses existing services only when their identity matches this exact checkout. Foreign busy ports fail startup. The server only answers on loopback.
 
 ## What each section is for
 

@@ -145,7 +145,7 @@ export function checkWikiGraph(root, entries) {
   return r.status === 0 ? [] : [`${r.stderr.trim() || 'wiki graph check failed'}; run node scripts/wiki/wiki-graph.mjs --write and stage wiki/graph.json and the README index blocks.`];
 }
 
-// Local servers use only 8787 (website) and 8788 (Studio) (Matt, 2026-10-11: every other port is obsolete). Launch code,
+// This project uses only 8800 (player) and 8801 (Studio). Launch code,
 // skills and maintained guidance may not add a fixed URL, port option or listen() on any other port; tests use port 0.
 const PORT_SCOPE = /^(?:site\/(?:scripts|src|integrations|public\/scripts)\/|site\/astro\.config\.mjs$|site\/package\.json$|package\.json$|apps\/|scripts\/|\.claude\/|\.codex\/(?:skills|hooks|agents)\/|wiki\/(?:site|operations)\/|AGENTS\.md$|CLAUDE\.md$)/;
 const PORT_EXEMPT = /(?:^|\/)(?:verification|records|fixtures|node_modules|dist[^/]*)\//;
@@ -153,7 +153,7 @@ const FIXED_PORT = /(?:(?:localhost|127\.0\.0\.1|0\.0\.0\.0):|\bport\s*[:=]\s*|-
 
 // 8789 is the one exception (Matt, 2026-10-12): the local OAuth sign-in callback for the X API
 // (scripts/research/x-bookmarks/auth.mjs), open only for the seconds of a sign-in; it serves nothing.
-const ALLOWED_PORTS = new Set(['8787', '8788', '8789']);
+const ALLOWED_PORTS = new Set(['8800', '8801', '8789']);
 
 export function findStrayPorts(addedText) {
   return [...addedText.matchAll(FIXED_PORT)].filter((m) => !ALLOWED_PORTS.has(m[1])).map((m) => m[0]);
@@ -165,7 +165,7 @@ export function checkPorts(root, entries) {
     if (!PORT_SCOPE.test(e.path) || PORT_EXEMPT.test(e.path) || e.path === 'scripts/hooks/hooks.node-test.mjs') continue;
     const diff = git(root, ['diff', '--cached', '-U0', '--no-color', '--', e.path]);
     const hits = findStrayPorts(diff.split('\n').filter((l) => l.startsWith('+') && !l.startsWith('+++')).join('\n'));
-    if (hits.length) fails.push(`${e.path}: adds "${hits[0]}"; MTW serves only 8787 (website) and 8788 (Studio); 8789 is reserved for the X sign-in callback. Point it at one of those, or use port 0 in a test (wiki/site/build.md).`);
+    if (hits.length) fails.push(`${e.path}: adds "${hits[0]}"; this project serves only 8800 (player) and 8801 (Studio); 8789 is reserved for the X sign-in callback. Point it at one of those, or use port 0 in a test.`);
   }
   return fails;
 }

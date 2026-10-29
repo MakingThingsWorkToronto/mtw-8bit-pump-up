@@ -3,10 +3,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "npm --prefix site run dev",
+    "dev": "node scripts/studio/start-workspace.mjs",
     "build": "npm --prefix site run build",
     "test": "npm --prefix site test",
-    "studio": "node scripts/studio/start-studio.mjs --port 8792",
+    "studio": "node scripts/studio/start-workspace.mjs",
+    "all": "node scripts/studio/start-workspace.mjs",
+    "reader": "node scripts/studio/start-workspace.mjs --reader-only",
+    "studio:build": "node scripts/studio/start-studio.mjs --build",
+    "studio:start": "node scripts/studio/start-workspace.mjs --built",
+    "test:launcher": "node --test tests/workspace-launcher.test.mjs",
     "test:live": "node scripts/test-live.mjs",
     "test:runtime": "npm --prefix site run test:runtime"
   }

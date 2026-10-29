@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [{
+    "name": "8-bit: player + Studio (8800 / 8801)",
+    "type": "node",
+    "request": "launch",
+    "program": "${workspaceFolder}/scripts/studio/start-workspace.mjs",
+    "cwd": "${workspaceFolder}",
+    "console": "integratedTerminal",
+    "autoAttachChildProcesses": true,
+    "killBehavior": "polite",
+    "serverReadyAction": {
+      "pattern": "Workspace ready: (https?://\\S+)",
+      "uriFormat": "%s",
+      "action": "openExternally"
+    }
+  }]
+}

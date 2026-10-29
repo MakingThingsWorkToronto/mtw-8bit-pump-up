@@ -294,16 +294,16 @@ test('hooks: each registered Claude hook runs on the real tree within half its t
   assert.ok(seen.size >= 4, [...seen].join(', '));
 });
 
-test('ports: a staged launch file that adds a non-canonical port fails; 8787, 8788 and port 0 pass', (t) => {
+test('ports: a staged launch file that adds a non-canonical port fails; 8800, 8801 and port 0 pass', (t) => {
   const { root, put, stage } = fixture(t);
-  put('site/scripts/serve.mjs', "server.listen(0);\nconst site = 'http://127.0.0.1:8787/';\nconst studio = '--port 8788';\n");
+  put('site/scripts/serve.mjs', "server.listen(0);\nconst site = 'http://127.0.0.1:8800/';\nconst studio = '--port 8801';\n");
   stage('site/scripts/serve.mjs');
   assert.deepEqual(runPreCommit(root, { MTW_HOOKS_SKIP: 'media' }).failures.filter((f) => f.check === 'ports'), []);
   put('site/scripts/serve.mjs', "server.listen(0);\nconst preview = 'http://localhost:' + 4402;\nconst old = 'http://127.0.0.1:4321/';\n");
   stage('site/scripts/serve.mjs');
   const fails = runPreCommit(root, { MTW_HOOKS_SKIP: 'media' }).failures.filter((f) => f.check === 'ports');
   assert.equal(fails.length, 1);
-  assert.match(fails[0].message, /127\.0\.0\.1:4321.*8787 \(website\) and 8788 \(Studio\)/);
+  assert.match(fails[0].message, /127\.0\.0\.1:4321.*8800 \(player\) and 8801 \(Studio\)/);
   // Historical evidence keeps its recorded ports.
   put('discussion/verification/old.md', 'http://127.0.0.1:4321/');
   stage('discussion/verification/old.md');

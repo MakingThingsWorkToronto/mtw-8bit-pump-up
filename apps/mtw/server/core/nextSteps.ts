@@ -48,7 +48,7 @@ export function nextSteps(f: StepFacts, max = 8): NextStep[] {
     const busy = f.restart.runningTerminals ? ` after its ${plural(f.restart.runningTerminals, 'running terminal')} finish` : '';
     out.push({ id: 'restart', text: `Restart Studio${busy} to load ${plural(f.restart.files.length, 'changed server file')} (${f.restart.files.slice(0, 2).join(', ')}${f.restart.files.length > 2 ? ', ...' : ''})`, because: 'apps/mtw server sources newer than this Studio process' });
   }
-  if (f.siteUp === false) out.push({ id: 'site', text: 'Start the site preview with npm run all (port 8787 does not answer)', because: 'wiki/operations/editor.json siteBaseUrl' });
+  if (f.siteUp === false) out.push({ id: 'site', text: 'Start the site preview with npm run all (port 8800 does not answer)', because: 'wiki/operations/editor.json siteBaseUrl' });
   for (const l of f.leases.filter((x) => x.overdue && !x.expired)) {
     out.push({ id: `lease-${l.holder}-${l.path}`, text: `Ask ${l.holder} to release or renew its lease on ${l.path} (review was due ${ago(l.reviewByUtc, f.now)} ago)`, because: 'wiki/operations/leases.json reviewByUtc' });
   }

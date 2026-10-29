@@ -10,18 +10,19 @@ Install Node 24 or later and Claude Code or Codex, then:
 git clone https://github.com/MakingThingsWorkToronto/mtw-8bit-pump-up.git
 cd mtw-8bit-pump-up
 npm --prefix site ci
+npm --prefix apps/mtw ci
 npm run build
 npm test
 npm run dev
 ```
 
-Open http://127.0.0.1:8791/. Start an agent with `claude` or `codex` from this root and ask it to reproduce the README. Optional Blender authoring requires Blender; optional paid media work requires your own environment keys and explicit approval.
+Open http://127.0.0.1:8800/. Start an agent with `claude` or `codex` from this root and ask it to reproduce the README. Optional Blender authoring requires Blender; optional paid media work requires your own environment keys and explicit approval.
 
 ## Authoring
 
 Use the repo-local paired .claude/skills and .codex/skills; begin with `mtw-beat-comic`. Preserve supplied stories, source models, original media, prior versions and third-party licences. Never infer human approval from a generated file or test. Keep credentials and workstation state out of Git.
 
-Canonical images and audio live in wiki/image-library and wiki/soundtrack-library. Playlist stories and navigation are in site/src/data/beat-comics. Media registration uses the maintained producers. Install the optional Studio with npm --prefix apps/mtw ci, then npm run studio. The local skills carry the generation scripts and references.
+Canonical images and audio live in wiki/image-library and wiki/soundtrack-library. Playlist stories and navigation are in site/src/data/beat-comics. Media registration uses the maintained producers. npm run dev, npm run all, npm run studio and the VS Code Run and Debug play button start the player on 8800 and this repository's Studio on 8801 together. Both ports are fixed; foreign busy ports fail startup. Ctrl+C stops only owned services. The local skills carry the generation scripts and references.
 
 ## Verify and publish
 

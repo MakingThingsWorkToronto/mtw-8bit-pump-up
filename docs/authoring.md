@@ -4,9 +4,9 @@ AGENTS.md is the instruction authority. Claude Code loads it through CLAUDE.md; 
 
 ## Commands
 
-Install Node 24+, then run `npm --prefix site ci`, `npm run build`, `npm test` and `npm run dev`. The preview is http://127.0.0.1:8791/. Claude Code and Codex run from the root with `claude` or `codex`; no private website checkout or MCP service is required.
+Install Node 24+, then run `npm --prefix site ci`, `npm --prefix apps/mtw ci`, `npm run build`, `npm test` and `npm run dev`. The player is http://127.0.0.1:8800/. Claude Code and Codex run from the root with `claude` or `codex`; no private website checkout or MCP service is required.
 
-For optional library authoring, install `npm --prefix apps/mtw ci` and run `npm run studio`. Studio is http://127.0.0.1:8792/ and operates on this repository. Library folders contain data; the application is under apps/mtw. Python image tools and optional media providers have their own documented dependencies; their setup is not needed to build or play the retained examples.
+`npm run dev`, `npm run all`, `npm run studio` and VS Code Run and Debug start the player and Studio together. Studio is http://127.0.0.1:8801/ and operates on this repository. Foreign busy ports fail startup; Ctrl+C stops only owned services. Library folders contain data; the application is under apps/mtw. Python image tools and optional media providers have their own documented dependencies; their setup is not needed to build or play the retained examples.
 
 ## Sources
 

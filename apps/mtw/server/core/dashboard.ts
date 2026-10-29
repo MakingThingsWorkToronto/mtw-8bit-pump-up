@@ -171,7 +171,7 @@ export class Dashboard {
     }, 5 * 60_000);
     this.site = new Refreshing(async () => {
       const cfg = await core.wiki.readJson<{ siteBaseUrl?: string }>('wiki/operations/editor.json').catch(() => ({}) as { siteBaseUrl?: string });
-      const url = cfg.siteBaseUrl ?? 'http://127.0.0.1:8787';
+      const url = cfg.siteBaseUrl ?? 'http://127.0.0.1:8800';
       try {
         await fetch(url, { signal: AbortSignal.timeout(1500) });
         return { up: true, url };

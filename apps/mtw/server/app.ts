@@ -126,7 +126,7 @@ export function buildApiRouter(core: Core): ApiRouter {
     return r.data;
   };
 
-  api.get('/api/health', () => ({ ok: true }));
+  api.get('/api/health', () => ({ ok: true, project: { id: 'mtw-8bit-workspace', repoRoot: path.resolve(core.repoRoot) } }));
   api.get('/api/modules', () => serverModules.map((m) => m.meta));
   api.get('/api/home', async () => {
     const home = await buildHomeSummary(serverModules, core);
