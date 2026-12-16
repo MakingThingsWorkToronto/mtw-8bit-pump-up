@@ -9,7 +9,7 @@ relations: []
 ---
 # Canonical asset locations
 
-Matt's canonical destinations apply to new authoring, imports, drafts, candidates, experiments and retained variants. Paths below are relative to `C:/Code/MTWWebsite-clean/`.
+Matt's canonical destinations apply to new authoring, imports, drafts, candidates, experiments and retained variants. Paths below are relative to `C:/Code/MTW/mtw-website/`.
 
 | Asset | Canonical home | Owning contract |
 |---|---|---|
@@ -28,9 +28,9 @@ If a provider can only return a cache file, or a coordinated worker must stage o
 
 ## Local native media volumes
 
-Matt, 2026-10-20: keep the source checkout below 2 GB, reclaim disk first, clean local Git next and rewrite the remote last. The full native image and soundtrack libraries on this workstation are retained outside Git at `C:/MTW-archive/repo-cleanup-20261020/libraries/{image-library,soundtrack-library}`. Directory junctions preserve the canonical `wiki/image-library/` and `wiki/soundtrack-library/` paths for Studio, registration, original bytes, catalogs and review decisions. `.mtw-local-media.json` explicitly names the two physical homes; the destination checker permits only those exact roots and still rejects links escaping a library. That local mapping and the native volumes are ignored by Git.
+Matt, 2026-10-20: keep the source checkout below 2 GB, reclaim disk first, clean local Git next and rewrite the remote last. The full native image and soundtrack libraries on this workstation are retained outside Git at `C:/Code/MTW/libraries/{image-library,soundtrack-library}`. Directory junctions preserve the canonical `wiki/image-library/` and `wiki/soundtrack-library/` paths for Studio, registration, original bytes, catalogs and review decisions. `.mtw-local-media.json` explicitly names the two physical homes; the destination checker permits only those exact roots and still rejects links escaping a library. That local mapping and the native volumes are ignored by Git.
 
-Completed Studio operation receipts are retained at `C:/MTW-archive/repo-cleanup-20261020/studio-receipts`, with a directory junction at `apps/mtw/.state/receipts` preserving existing receipt links. Browser profiles and entered session data remain in place.
+Completed Studio operation receipts are retained at `C:/Code/MTW/libraries/studio-receipts`, with a directory junction at `apps/mtw/.state/receipts` preserving existing receipt links. Browser profiles and entered session data remain in place.
 
 A source clone uses the site's existing packaged canonical diagram inputs and tracked runtime media. To author or browse the full native libraries on another workstation, restore the native volumes and explicitly configure the same canonical paths there. Do not generate replacement art because the local volumes are absent. The archive contains the exact file/hash storage plan; moving these files changes their backing storage, not their logical registration or review status.
 
