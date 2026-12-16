@@ -107,9 +107,9 @@ export const hashFile = (file: string): Promise<string> =>
     createReadStream(file).on('data', (d) => h.update(d)).on('error', reject).on('end', () => resolve(h.digest('hex')));
   });
 
-/** `archiveRoot` from wiki/operations/storage/config.json (default C:/MTW-archive/); refused when inside the repo. */
+/** `archiveRoot` from wiki/operations/storage/config.json (default C:/Code/MTW/archive/); refused when inside the repo. */
 export function archiveRoot(repoRoot: string): string {
-  let root = 'C:/MTW-archive/';
+  let root = 'C:/Code/MTW/archive/';
   try {
     const cfg = JSON.parse(readFileSync(path.join(repoRoot, 'wiki', 'operations', 'storage', 'config.json'), 'utf8')) as { archiveRoot?: string };
     if (cfg.archiveRoot) root = cfg.archiveRoot;

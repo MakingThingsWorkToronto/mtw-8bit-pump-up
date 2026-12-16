@@ -12,7 +12,7 @@ import type { Plan, PlanDetail, PlanFile, PlanSummary, StorageConfig } from './t
 
 export const STORAGE_DIR = 'wiki/operations/storage';
 export const STORAGE_LIB = 'operations/storage';
-export const DEFAULT_CONFIG: StorageConfig = { archiveRoot: 'C:/MTW-archive/', defaults: { days: 30 } };
+export const DEFAULT_CONFIG: StorageConfig = { archiveRoot: 'C:/Code/MTW/archive/', defaults: { days: 30 } };
 
 const PLAN_ID = /^[a-z0-9][a-z0-9-]{2,120}$/;
 const ALLOWED_PREFIXES = ['wiki/', 'site/public/'];
